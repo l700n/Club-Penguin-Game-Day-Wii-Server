@@ -1,6 +1,6 @@
 # Club Penguin: Game Day! Wii Server
 
-Minimal custom server for Club Penguin Game Day on the Wii, I built it cuz I was bored
+Minimal custom server for Club Penguin Game Day for the Wii, I built it cuz I was bored
 
 ## Self hosting
 
