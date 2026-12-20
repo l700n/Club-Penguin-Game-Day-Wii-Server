@@ -140,6 +140,8 @@ def encode_dict(d):
 def handle_ac(raw):
     post = {k: decode_value(v[0]) for k, v in parse_qs(raw, keep_blank_values=True).items()}
     for k, v in post.items():
+        if "pass" in k.lower():
+            continue
         dlog(f"  {k} = {v}")
     action = post.get("action", "").lower()
 
@@ -186,6 +188,8 @@ def handle_submit(raw):
 def _handle_submit(raw):
     post = {k: v[0] for k, v in parse_qs(raw, keep_blank_values=True).items()}
     for k, v in post.items():
+        if "pass" in k.lower():
+            continue
         dlog(f"  {k} = {v}")
     rid = post.get("RequestID")
     password = post.get("Password", "")
@@ -234,7 +238,7 @@ def _handle_submit(raw):
         body = "1"
         dlog(f"  UNKNOWN/UNTESTED RequestID {rid}: replying 1 (saved to unknown_requests.log)")
         with open("unknown_requests.log", "a", encoding="utf-8") as f:
-            safe = {k: v[:200] for k, v in post.items()}
+            safe = {k: v[:200] for k, v in post.items() if "pass" not in k.lower()}
             f.write(f"RequestID={rid} fields={safe}\n")
     dlog(f"  RequestID={rid} -> reply: {body}")
     return body.encode()
