@@ -2,6 +2,12 @@
 
 Minimal custom server for Club Penguin Game Day for the Wii, I built it cuz I was bored
 
+## What works
+- Account creation
+- Cosmetics Saving to each account
+- Uploading Coins (though useless without an acutal Club Penguin server/database)
+- Saving uploaded coins
+
 ## Self hosting
 
 Install the requirements by running
